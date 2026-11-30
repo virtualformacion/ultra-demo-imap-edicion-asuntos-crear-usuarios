@@ -1,7 +1,8 @@
 // ========== USUARIOS AUTORIZADOS ==========
 const USERS = [
     { username: "gocu", password: "0145", expiresAt: new Date("2027-11-23"), emails: ["tarah@gmail.com","licos@gmail.com"] },
-    { username: "luis", password: "0000", expiresAt: new Date("2026-11-28"), emails: [] }
+    { username: "luis", password: "0000", expiresAt: new Date("2026-11-28"), emails: [] },
+    { username: "prueba", password: "123456", expiresAt: new Date("2026-12-16"), emails: ["Chokypoplatin87+depyw@gmail.com"] }
 ];
 
 const MAX_ATTEMPTS = 1000000;
