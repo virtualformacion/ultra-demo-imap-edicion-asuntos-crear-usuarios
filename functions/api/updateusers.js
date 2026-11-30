@@ -1,7 +1,7 @@
 import {parseUsers, decode64, encode64, jsonResponse} from "../../lib/users.js";
 export const FIXED_ADMIN = {
-  username: "admin",
-  password: "0000",
+  username: "demo",
+  password: "000000",
   expiresAt: "2027-12-16"
 };
 export async function onRequest({request, env}) {
