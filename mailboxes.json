@@ -1,15 +1,4 @@
 {
   "version": 1,
-  "mailboxes": [
-    {
-      "id": "90e17546-e0b8-46a0-b761-afc1a53f2479",
-      "email": "webserviciocodigos@gmail.com",
-      "name": "principal",
-      "folder": "",
-      "active": 1,
-      "password_encrypted": "{\"v\":1,\"iv\":\"y1lpVgM3ILinc7/y\",\"data\":\"wrmg6Rcddij1q3sEd56Vz+prl2EyE6vLtqWC86WaVqM=\"}",
-      "created_at": "2026-11-30T20:25:58.998Z",
-      "updated_at": "2026-11-30T20:25:58.998Z"
-    }
-  ]
+  "mailboxes": []
 }
