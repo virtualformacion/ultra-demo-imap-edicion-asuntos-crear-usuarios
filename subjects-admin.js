@@ -9,7 +9,7 @@
  }
  async function load(){
   const result=await api('list');subjects=result.subjects;revision=result.sha;published=result.deployedSubjects;
-  render();el('subjectsPublishState').textContent=result.pendingDeployment?'Hay cambios pendientes de publicar. Espera a que Cloudflare termine el despliegue del último commit y después actualiza esta lista.':'La lista coincide con la versión publicada.';
+  render();el('subjectsPublishState').textContent=result.pendingDeployment?'Hay cambios pendientes de publicar. Espera unos segundos y después se actualizará esta lista.':'La lista coincide con la versión publicada.';
  }
  window.loadSubjects=async()=>{if(busy)return;setBusy(true);try{message('Cargando asuntos...');await load();message(`${subjects.length} asunto(s) de códigos configurados.`);}catch(e){message(e.message);}finally{setBusy(false);}};
  async function mutate(action,payload){
@@ -17,7 +17,7 @@
    message('Guardando en GitHub...');const result=await api(action,payload);
    if(action==='add')el('subjectsInput').value='';
    await load();
-   message(result.changed?(action==='add'?`Agregados: ${result.added}. Duplicados omitidos: ${result.duplicates}. `:'Cambio guardado. ')+'Espera el despliegue de Cloudflare para usar los cambios en las consultas.':`No se modificó el archivo.${result.duplicates!==undefined?' Duplicados omitidos: '+result.duplicates+'.':''}`);
+   message(result.changed?(action==='add'?`Agregados: ${result.added}. Duplicados omitidos: ${result.duplicates}. `:'Cambio guardado. ')+'Espera unos segundos para usar los cambios en las consultas.':`No se modificó el archivo.${result.duplicates!==undefined?' Duplicados omitidos: '+result.duplicates+'.':''}`);
   }catch(e){message(e.message);}finally{setBusy(false);}
  }
  function button(label,fn,style='btn-blue'){
