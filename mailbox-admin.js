@@ -3,7 +3,7 @@
  const message=(text)=>{el('mailboxMsg').textContent=text;};
  async function api(action,payload){
   const response=await fetch('/api/mailboxes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...window.getMailboxAdmin(),action,payload})});
-  let data;try{data=await response.json();}catch{throw new Error('Respuesta inválida; comprueba el despliegue de Cloudflare');}
+  let data;try{data=await response.json();}catch{throw new Error('Respuesta inválida; comprueba el despliegue');}
   if(!response.ok)throw new Error(data.error||'No se pudo completar la operación');return data;
  }
  function reset(){for(const id of ['mailboxId','mailboxName','mailboxEmail','mailboxPassword','mailboxFolder'])el(id).value='';el('mailboxActive').checked=true;el('saveMailbox').textContent='Guardar buzón';}
